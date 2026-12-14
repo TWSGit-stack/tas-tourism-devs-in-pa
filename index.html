@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tourism developments in Tasmania's national parks and reserves</title>
+<meta name="claude:search" content="An interactive map of the 17 live tourism proposals accepted through Tasmania's expression of interest process for national parks and reserves. Projects are plotted on an outline of Tasmania, coloured by stage, with filters for stage and World Heritage Area status and a clickable list. Similar to a campaign development tracker map.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1714);--ink:light-dark(#16201c,#e6ece9);--mut:light-dark(#5b6762,#9fb0a9);--line:light-dark(#dde3e0,#25332e);--hero:#123a2f;--sea:light-dark(#e9f0ef,#0b1512);--land:light-dark(#cfdcc9,#2a3d33);--coast:light-dark(#8aa596,#4f6b5d);--c:#e0a100;--a:#e8590c;--o:#2b8a3e;--w:#c92a2a;--s:#868e96}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #8fd3b6;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--hero);color:#f1f6f3;padding:28px 20px 22px}
+.w{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(28px,4.5vw,46px);max-width:22ch}
+header p{margin:10px 0 0;color:#c4d6cd;max-width:70ch;font-size:16px}
+.figs{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+.figs div{font-size:14px;color:#c4d6cd}.figs b{display:block;font:700 30px/1 "Inter Tight",sans-serif;color:#fff}
+</style>
+<header><div class="w">
+<h1>Tourism developments in Tasmania's national parks and reserves</h1>
+<p>Live projects accepted through the Tasmanian Government's tourism expression of interest process, by current stage. Click a dot or a name for details.</p>
+<div class="figs"><div><b>6</b>concept accepted</div><div><b>4</b>in approvals</div><div><b>7</b>operating</div><div><b>8</b>inside the TWWHA</div></div>
+</div></header>
+<style>
+.bar{border-bottom:1px solid var(--line);padding:12px 20px;position:sticky;top:0;z-index:1000;background:var(--bg)}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);font-size:14px}
+.chip[aria-pressed=false]{opacity:.45}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid transparent}
+select{font:inherit;font-size:16px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-left:auto}
+</style>
+<div class="bar"><div class="w" id="chips"></div></div>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);max-width:1240px;margin:0 auto;gap:0}
+#map{height:calc(100vh - 66px);min-height:480px;position:sticky;top:66px;background:var(--sea)}
+.leaflet-container{background:var(--sea);font:inherit}
+.wha{fill:#2f7d55;fill-opacity:.28;stroke:#1f5c3e;stroke-width:1.2}
+.key{display:inline-block;width:16px;height:12px;background:rgba(47,125,85,.35);border:1.5px solid #1f5c3e;border-radius:2px}
+.list{padding:8px 20px 40px;border-left:1px solid var(--line)}
+.list h2{font-size:18px;margin:18px 0 6px}
+.it{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 4px;color:var(--ink)}
+.it:hover{background:light-dark(#f3f6f4,#16221d)}
+.it .dot{margin-top:6px}.it b{font-weight:600;display:block}.it small{color:var(--mut);font-size:13px}
+.leaflet-popup-content{font-size:14px;line-height:1.45;margin:12px 14px}
+.leaflet-popup-content b{font-size:15px}
+.pp{color:#555;display:block;margin-top:4px}
+.brief{display:inline-block;margin-top:8px;font-weight:600;color:#1f5c3e}
+.note{color:var(--mut);font-size:13px;margin-top:18px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}#map{position:relative;top:0;height:62vh}.list{border-left:0}select{margin-left:0}}
+</style>
+<main><div id="map"></div><div class="list"><div id="list"></div>
+<p class="note">Dot locations are approximate, placed by hand from the location named on the source page, so treat them as indicative only. Withdrawn or surrendered projects are not shown. TWWHA boundary: Australian Government World Heritage Areas dataset, simplified for web display.<br>Source: <a href="https://www.cg.tas.gov.au/investment_opportunities/tourism_eoi_process/accepted_concepts">Coordinator-General, Tourism EOI accepted concepts</a> (page last reviewed 1 Sept 2026; compiled 14 Dec 2026).</p></div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+let P=[];
+const ST=[["Concept accepted","--c"],["Approvals","--a"],["Operating","--o"]];
+const live=s=>s==="Concept accepted"||s==="Approvals"||s==="Operating";
+const cs=getComputedStyle(document.documentElement);
+const col=s=>cs.getPropertyValue(ST.find(x=>x[0]===s)[1]).trim();
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const on=new Set(ST.map(s=>s[0]));let wh="All";
+const chips=document.getElementById("chips");
+chips.innerHTML=ST.map(([s])=>`<button class="chip" aria-pressed="true" data-s="${s}"><span class="dot" style="${live(s)?'background':'border-color'}:${col(s)}"></span>${s}</button>`).join("")+
+`<button class="chip" id="whaT" aria-pressed="true"><span class="key"></span>TWWHA boundary</button><select id="wh" aria-label="Inside or outside TWWHA"><option>All</option><option>Inside TWWHA</option><option>Outside TWWHA</option></select>`;
+const map=L.map("map",{zoomSnap:.25,attributionControl:true}).setView([-42.1,146.6],7);
+const BM={
+ "LIST Topographic":L.tileLayer("https://services.thelist.tas.gov.au/arcgis/rest/services/Basemaps/Topographic/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Basemap © State of Tasmania (LIST), CC BY 3.0 AU"}),
+ "Esri Topographic":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri and contributors"}),
+ "Esri Imagery":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"}),
+ "OpenStreetMap":L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"})};
+BM["Esri Topographic"].addTo(map);L.control.layers(BM,null,{position:"topright"}).addTo(map);
+map.fitBounds([[-43.7,144.5],[-39.9,148.4]]);
+map.createPane("wha").style.zIndex=350;let whaL=null;
+fetch("data/twwha.json").then(r=>r.json()).then(d=>{whaL=L.geoJSON({type:d.t,coordinates:d.c},{pane:"wha",className:"wha",interactive:false});if(document.getElementById("whaT").getAttribute("aria-pressed")==="true")whaL.addTo(map);}).catch(()=>{const b=document.getElementById("whaT");b.disabled=true;b.title="Boundary could not load";});
+const pop=p=>`<b>${esc(p[0])}</b><span class="pp"><b style="color:${col(p[1])};font-size:14px">${esc(p[1])}</b> — ${esc(p[3])}</span><span class="pp">${esc(p[4])}</span><span class="pp">Proponent: ${esc(p[5])}</span><span class="pp">${esc(p[2])}</span><a class="brief" href="${esc(p[8])}" target="_blank" rel="noopener">${p[8].endsWith(".pdf")?"Project brief (PDF)":"Project brief on the CG page"}</a>`;
+let mk=[];const mkMake=()=>mk=P.map(p=>p[6]==null?null:L.circleMarker([p[6],p[7]],{radius:live(p[1])?8:6,color:live(p[1])?"#fff":col(p[1]),weight:2,fillColor:col(p[1]),fillOpacity:live(p[1])?1:.25}).bindPopup(pop(p)).bindTooltip(p[0],{direction:"top",offset:[0,-6]}));
+function draw(){
+ const vis=i=>on.has(P[i][1])&&(wh==="All"||P[i][2]===wh);
+ mk.forEach((m,i)=>{if(!m)return;vis(i)?m.addTo(map):m.remove();});
+ const g=[["Tourism proposals in NPs and reserves",P.map((p,i)=>i).filter(i=>vis(i)&&live(P[i][1]))],["Withdrawn or surrendered",P.map((p,i)=>i).filter(i=>vis(i)&&!live(P[i][1]))]];
+ document.getElementById("list").innerHTML=g.filter(x=>x[1].length).map(([t,ix])=>`<h2>${t}</h2>`+ix.map(i=>{const p=P[i];return `<button class="it" data-i="${i}"><span class="dot" style="${live(p[1])?'background':'border-color'}:${col(p[1])}"></span><span><b>${esc(p[0])}</b><small>${esc(p[1])} · ${esc(p[4])}</small></span></button>`}).join("")).join("")||'<p class="note">Nothing matches these filters.</p>';
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(b.id==="whaT"){const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",v);if(whaL)v?whaL.addTo(map):whaL.remove();return;}const s=b.dataset.s;on.has(s)?on.delete(s):on.add(s);b.setAttribute("aria-pressed",on.has(s));draw();});
+document.getElementById("wh").addEventListener("change",e=>{wh=e.target.value;draw();});
+document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b)return;const i=+b.dataset.i,m=mk[i];if(!m){L.popup().setLatLng([-42.1,146.6]).setContent(pop(P[i])+'<span class="pp">No single location to plot.</span>').openOn(map);return;}map.flyTo(m.getLatLng(),9,{duration:.6});m.openPopup();if(innerWidth<=820)document.getElementById("map").scrollIntoView({behavior:"smooth"});});
+fetch("data/projects.geojson").then(r=>r.json()).then(g=>{P=g.features.map(f=>{const q=f.properties,c=f.geometry&&f.geometry.coordinates;return [q.name,q.stage,q.twwha,q.status,q.location,q.proponent,c?c[1]:null,c?c[0]:null,q.brief||""]});mkMake();draw();}).catch(()=>{document.getElementById("list").innerHTML='<p class="note">Project data could not load. Open the page through a web server (e.g. GitHub Pages), not as a local file.</p>';});
+}
+</script></body></html>
