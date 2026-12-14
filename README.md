@@ -1,6 +1,6 @@
 # Tourism developments in Tasmania's national parks and reserves
 
-An interactive Leaflet map of the 17 live tourism proposals accepted through the Tasmanian Government's tourism expression of interest process for national parks and reserves.
+An interactive Leaflet map of the 17 live tourism proposals accepted through the Tasmanian Government's tourism expression of interest process for national parks and reserves, with the option to only show the ones in the TWWWHA.
 
 ## Files
 
