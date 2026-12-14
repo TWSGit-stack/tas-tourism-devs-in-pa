@@ -40,6 +40,9 @@ select{font:inherit;font-size:16px;min-height:40px;padding:6px 10px;border:1px s
 main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);max-width:1240px;margin:0 auto;gap:0}
 #map{height:calc(100vh - 66px);min-height:480px;position:sticky;top:66px;background:var(--sea)}
 .leaflet-container{background:var(--sea);font:inherit}
+.lbls{position:absolute;inset:0;z-index:450;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/1.2 Inter,sans-serif;color:#16201c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 1px #fff;padding:1px 2px}
+
 .wha{fill:#2f7d55;fill-opacity:.28;stroke:#1f5c3e;stroke-width:1.2}
 .key{display:inline-block;width:16px;height:12px;background:rgba(47,125,85,.35);border:1.5px solid #1f5c3e;border-radius:2px}
 .list{padding:8px 20px 40px;border-left:1px solid var(--line)}
@@ -81,7 +84,27 @@ map.createPane("wha").style.zIndex=350;let whaL=null;
 fetch("data/twwha.json").then(r=>r.json()).then(d=>{whaL=L.geoJSON({type:d.t,coordinates:d.c},{pane:"wha",className:"wha",interactive:false});if(document.getElementById("whaT").getAttribute("aria-pressed")==="true")whaL.addTo(map);}).catch(()=>{const b=document.getElementById("whaT");b.disabled=true;b.title="Boundary could not load";});
 const pop=p=>`<b>${esc(p[0])}</b><span class="pp"><b style="color:${col(p[1])};font-size:14px">${esc(p[1])}</b> — ${esc(p[3])}</span><span class="pp">${esc(p[4])}</span><span class="pp">Proponent: ${esc(p[5])}</span><span class="pp">${esc(p[2])}</span><a class="brief" href="${esc(p[8])}" target="_blank" rel="noopener">${p[8].endsWith(".pdf")?"Project brief (PDF)":"Project brief on the CG page"}</a>`;
 let mk=[];const mkMake=()=>mk=P.map(p=>p[6]==null?null:L.circleMarker([p[6],p[7]],{radius:live(p[1])?8:6,color:live(p[1])?"#fff":col(p[1]),weight:2,fillColor:col(p[1]),fillOpacity:live(p[1])?1:.25}).bindPopup(pop(p)).bindTooltip(p[0],{direction:"top",offset:[0,-6]}));
-function draw(){
+const LB=document.createElement("div");LB.className="lbls";map.getContainer().appendChild(LB);const LE=[];
+function placeLabels(){
+ const W=map.getSize(),placed=[],dots=[],pad=3;
+ const vis=[];mk.forEach((m,i)=>{if(m&&map.hasLayer(m)){const p=map.latLngToContainerPoint(m.getLatLng());vis.push([i,p]);const r=m.getRadius()+2;dots.push([p.x-r,p.y-r,p.x+r,p.y+r]);}});
+ const hit=(a,b)=>a[0]<b[2]+pad&&a[2]+pad>b[0]&&a[1]<b[3]+pad&&a[3]+pad>b[1];
+ LE.forEach(e=>e.style.display="none");
+ for(const [i,p] of vis){
+  let e=LE[i];if(!e){e=LE[i]=document.createElement("div");e.className="lbl";e.textContent=P[i][0];LB.appendChild(e);}
+  e.style.display="block";const w=e.offsetWidth,h=e.offsetHeight,r=mk[i].getRadius()+6,d=r;
+  const C=[[p.x+r,p.y-h/2],[p.x-r-w,p.y-h/2],[p.x-w/2,p.y-r-h],[p.x-w/2,p.y+r],[p.x+d,p.y-d-h],[p.x+d,p.y+d],[p.x-d-w,p.y-d-h],[p.x-d-w,p.y+d]];
+  let ok=null;
+  for(const [x,y] of C){const b=[x,y,x+w,y+h];if(x<2||y<2||x+w>W.x-2||y+h>W.y-2)continue;if(placed.some(q=>hit(b,q))||dots.some(q=>hit(b,q)))continue;ok=b;break;}
+  const t=mk[i].getTooltip();
+  if(ok){placed.push(ok);e.style.transform=`translate(${Math.round(ok[0])}px,${Math.round(ok[1])}px)`;if(t)t.setOpacity(0);}
+  else{e.style.display="none";if(t)t.setOpacity(.9);}
+ }
+}
+let lq=0;const lsched=()=>{cancelAnimationFrame(lq);lq=requestAnimationFrame(placeLabels)};
+map.on("zoomstart",()=>{LB.style.visibility="hidden"});map.on("zoomend",()=>{LB.style.visibility="";lsched()});
+map.on("move resize",lsched);
+function draw(){lsched();
  const vis=i=>on.has(P[i][1])&&(wh==="All"||P[i][2]===wh);
  mk.forEach((m,i)=>{if(!m)return;vis(i)?m.addTo(map):m.remove();});
  const g=[["Tourism proposals in NPs and reserves",P.map((p,i)=>i).filter(i=>vis(i)&&live(P[i][1]))],["Withdrawn or surrendered",P.map((p,i)=>i).filter(i=>vis(i)&&!live(P[i][1]))]];
