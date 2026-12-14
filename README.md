@@ -19,10 +19,10 @@ GitHub Pages sites are public, even when the repository is private (unless your 
 
 ## Editing project locations
 
-The dot locations are approximate. To correct them:
+Locations come from the Tasmanian Government EOI proposal locations layer. To change them:
 
 1. Open `data/projects.geojson` in QGIS or ArcGIS Pro.
-2. Move the points, then save as GeoJSON in EPSG:4326 and keep the same attribute names: `name`, `stage`, `twwha`, `status`, `location`, `proponent`, `brief`.
+2. Move the points, then save as GeoJSON in EPSG:4326 and keep the same attribute names: `name`, `stage`, `twwha`, `status`, `location`, `proponent`, `brief`, `description`.
 3. Upload the file again, replacing the old one.
 
 Use the `stage` values `Concept accepted`, `Approvals` or `Operating`, and the `twwha` values `Inside TWWHA` or `Outside TWWHA`, so the colours and filters still work.
