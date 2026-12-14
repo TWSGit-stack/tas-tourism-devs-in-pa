@@ -40,7 +40,6 @@ select{font:inherit;font-size:16px;min-height:40px;padding:6px 10px;border:1px s
 main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);max-width:1240px;margin:0 auto;gap:0}
 #map{height:calc(100vh - 66px);min-height:480px;position:sticky;top:66px;background:var(--sea)}
 .leaflet-container{background:var(--sea);font:inherit}
-.lbls{position:absolute;inset:0;z-index:450;pointer-events:none;overflow:hidden}
 .lbl{position:absolute;left:0;top:0;white-space:nowrap;font:600 12px/1.2 Inter,sans-serif;color:#16201c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 1px #fff;padding:1px 2px}
 
 .wha{fill:#2f7d55;fill-opacity:.28;stroke:#1f5c3e;stroke-width:1.2}
@@ -84,7 +83,7 @@ map.createPane("wha").style.zIndex=350;let whaL=null;
 fetch("data/twwha.json").then(r=>r.json()).then(d=>{whaL=L.geoJSON({type:d.t,coordinates:d.c},{pane:"wha",className:"wha",interactive:false});if(document.getElementById("whaT").getAttribute("aria-pressed")==="true")whaL.addTo(map);}).catch(()=>{const b=document.getElementById("whaT");b.disabled=true;b.title="Boundary could not load";});
 const pop=p=>`<b>${esc(p[0])}</b><span class="pp"><b style="color:${col(p[1])};font-size:14px">${esc(p[1])}</b> — ${esc(p[3])}</span><span class="pp">${esc(p[4])}</span><span class="pp">Proponent: ${esc(p[5])}</span><span class="pp">${esc(p[2])}</span><a class="brief" href="${esc(p[8])}" target="_blank" rel="noopener">${p[8].endsWith(".pdf")?"Project brief (PDF)":"Project brief on the CG page"}</a>`;
 let mk=[];const mkMake=()=>mk=P.map(p=>p[6]==null?null:L.circleMarker([p[6],p[7]],{radius:live(p[1])?8:6,color:live(p[1])?"#fff":col(p[1]),weight:2,fillColor:col(p[1]),fillOpacity:live(p[1])?1:.25}).bindPopup(pop(p)).bindTooltip(p[0],{direction:"top",offset:[0,-6]}));
-const LB=document.createElement("div");LB.className="lbls";map.getContainer().appendChild(LB);const LE=[];
+const LB=map.createPane("lbls");LB.style.zIndex=450;LB.style.pointerEvents="none";const LE=[];
 function placeLabels(){
  const W=map.getSize(),placed=[],dots=[],pad=3;
  const vis=[];mk.forEach((m,i)=>{if(m&&map.hasLayer(m)){const p=map.latLngToContainerPoint(m.getLatLng());vis.push([i,p]);const r=m.getRadius()+2;dots.push([p.x-r,p.y-r,p.x+r,p.y+r]);}});
@@ -97,7 +96,7 @@ function placeLabels(){
   let ok=null;
   for(const [x,y] of C){const b=[x,y,x+w,y+h];if(x<2||y<2||x+w>W.x-2||y+h>W.y-2)continue;if(placed.some(q=>hit(b,q))||dots.some(q=>hit(b,q)))continue;ok=b;break;}
   const t=mk[i].getTooltip();
-  if(ok){placed.push(ok);e.style.transform=`translate(${Math.round(ok[0])}px,${Math.round(ok[1])}px)`;if(t)t.setOpacity(0);}
+  if(ok){placed.push(ok);const lp=map.containerPointToLayerPoint([ok[0],ok[1]]);e.style.transform=`translate(${Math.round(lp.x)}px,${Math.round(lp.y)}px)`;if(t)t.setOpacity(0);}
   else{e.style.display="none";if(t)t.setOpacity(.9);}
  }
 }
