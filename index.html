@@ -68,10 +68,10 @@ const live=s=>s==="Concept accepted"||s==="Approvals"||s==="Operating";
 const cs=getComputedStyle(document.documentElement);
 const col=s=>cs.getPropertyValue(ST.find(x=>x[0]===s)[1]).trim();
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const on=new Set(ST.map(s=>s[0]));let wh="All";
+const on=new Set(ST.map(s=>s[0]));let wh="Inside TWWHA";
 const chips=document.getElementById("chips");
 chips.innerHTML=ST.map(([s])=>`<button class="chip" aria-pressed="true" data-s="${s}"><span class="dot" style="${live(s)?'background':'border-color'}:${col(s)}"></span>${s}</button>`).join("")+
-`<button class="chip" id="whaT" aria-pressed="true"><span class="key"></span>TWWHA boundary</button><select id="wh" aria-label="Inside or outside TWWHA"><option>All</option><option>Inside TWWHA</option><option>Outside TWWHA</option></select>`;
+`<button class="chip" id="whaT" aria-pressed="true"><span class="key"></span>TWWHA boundary</button><select id="wh" aria-label="Inside or outside TWWHA"><option>All</option><option selected>Inside TWWHA</option><option>Outside TWWHA</option></select>`;
 const map=L.map("map",{zoomSnap:.25,attributionControl:true}).setView([-42.1,146.6],7);
 const BM={
  "LIST Topographic":L.tileLayer("https://services.thelist.tas.gov.au/arcgis/rest/services/Basemaps/Topographic/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Basemap © State of Tasmania (LIST), CC BY 3.0 AU"}),
