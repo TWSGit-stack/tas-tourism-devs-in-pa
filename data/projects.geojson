@@ -6,8 +6,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     146.37,
-     -41.79
+     146.29912,
+     -41.95105
     ]
    },
    "properties": {
@@ -17,7 +17,8 @@
     "status": "Lease/licence signed (subject to conditions); seeking other approvals (Commonwealth, World Heritage Centre)",
     "location": "Halls Island, Walls of Jerusalem NP",
     "proponent": "RiverFly 1864",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0009/435942/Project_brief_-_Halls_Island_Lake_Malbena.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0009/435942/Project_brief_-_Halls_Island_Lake_Malbena.pdf",
+    "description": "Development of a luxury standing camp on the private leasehold land of Halls Island, Lake Malbena."
    }
   },
   {
@@ -25,8 +26,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.93,
-     -41.59
+     145.9657,
+     -41.69204
     ]
    },
    "properties": {
@@ -36,7 +37,8 @@
     "status": "Formal assessment and approval processes (such as RAA) underway",
     "location": "Cradle Mountain – Lake St Clair NP",
     "proponent": "Tasmanian Walking Company",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0003/429735/Project_brief_-_Cradle_Base_Camp_Experience_Neil_Lynch.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0003/429735/Project_brief_-_Cradle_Base_Camp_Experience_Neil_Lynch.pdf",
+    "description": "Tasmanian Walking Company proposes a new overnight guided lodge‐based bushwalk within the Cradle Mountain – Lake St Clair National Park"
    }
   },
   {
@@ -44,8 +46,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     147.51,
-     -42.84
+     147.58941,
+     -42.83263
     ]
    },
    "properties": {
@@ -55,7 +57,8 @@
     "status": "Formal assessment and approval processes (such as RAA) underway",
     "location": "Seven Mile Beach Public Reserve",
     "proponent": "The Golf Preserve Pty Ltd",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0006/396771/22._Project_brief_Five_Mile_Beach_Golf_Course.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0006/396771/22._Project_brief_Five_Mile_Beach_Golf_Course.pdf",
+    "description": "18 hole public access golf course to complement the course at Seven Mile Beach, creating a world-renowned public golf destination."
    }
   },
   {
@@ -63,8 +66,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     147.625,
-     -42.835
+     147.5833,
+     -42.83243
     ]
    },
    "properties": {
@@ -74,7 +77,8 @@
     "status": "Commencing formal assessment and approval processes (such as RAA)",
     "location": "Seven Mile Beach Public Reserve",
     "proponent": "The Golf Preserve Pty Ltd",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0003/647157/Project-brief-Seven-Mile-Beach-Accomodation.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0003/647157/Project-brief-Seven-Mile-Beach-Accomodation.pdf",
+    "description": "A three-stage, 80-key resort is proposed between holes one and 13 of the Seven Mile Beach Golf Course, starting with caravans and single-bedroom cabins with a shower block and communal facilities, then expanding to one-to-four-bedroom cabins."
    }
   },
   {
@@ -82,8 +86,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     146.92,
-     -43.55
+     146.90177,
+     -43.53377
     ]
    },
    "properties": {
@@ -93,7 +97,8 @@
     "status": "Initial concept accepted",
     "location": "Recherche Bay",
     "proponent": "Circa Morris-Nunn, representing Hunter Developments",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0005/396743/4._Project_brief_-_Recherche_Bay_Eco_Resort_Robert_Morris-Nunn_6_Jun_16.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0005/396743/4._Project_brief_-_Recherche_Bay_Eco_Resort_Robert_Morris-Nunn_6_Jun_16.pdf",
+    "description": "The development of a truly unique superior standard tourist eco-resort that floats, with no direct access to the land other than by boat or seaplane."
    }
   },
   {
@@ -101,8 +106,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     148.25,
-     -40.2
+     148.24639,
+     -40.20924
     ]
    },
    "properties": {
@@ -112,7 +117,8 @@
     "status": "Initial concept accepted",
     "location": "Holloway Reserve, Lady Barron, Flinders Island",
     "proponent": "Streetwise Developments Pty Ltd",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0012/646896/Project-brief-Lady-Barron-Luxury-Cabins.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0012/646896/Project-brief-Lady-Barron-Luxury-Cabins.pdf",
+    "description": "20 one and two bedroom studio-styled cabins in a garden setting for use by holiday and corporate visitors"
    }
   },
   {
@@ -120,8 +126,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     146.29,
-     -41.83
+     146.30897,
+     -41.81599
     ]
    },
    "properties": {
@@ -131,7 +137,8 @@
     "status": "Initial concept accepted",
     "location": "Walls of Jerusalem NP",
     "proponent": "Tasmanian Walking Company",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0011/429734/Project_brief_-_Walls_of_Jerusalem_Lodge_Walk_Neil_Lynch.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0011/429734/Project_brief_-_Walls_of_Jerusalem_Lodge_Walk_Neil_Lynch.pdf",
+    "description": "Tasmanian Walking Company proposes a new four–day guided hut and lodge-based bushwalk."
    }
   },
   {
@@ -139,8 +146,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     146.02,
-     -41.75
+     146.02044,
+     -41.83095
     ]
    },
    "properties": {
@@ -150,7 +157,8 @@
     "status": "Initial concept accepted",
     "location": "Cradle Mountain – Lake St Clair NP",
     "proponent": "Tasmanian Walking Company",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0010/429733/Project_brief_-_Overland_Track_Experience_Neil_Lynch.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0010/429733/Project_brief_-_Overland_Track_Experience_Neil_Lynch.pdf",
+    "description": "TWC propose a second hut‐based guided walk along the Overland Track."
    }
   },
   {
@@ -158,8 +166,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     146.45,
-     -43.53
+     146.53286,
+     -43.52394
     ]
    },
    "properties": {
@@ -169,7 +177,8 @@
     "status": "Initial concept accepted",
     "location": "Southwest NP",
     "proponent": "Wild Bush Luxury Pty Ltd (Experience Co)",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0008/396773/24._Project_brief_South_Coast_Track_Walk_Final.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0008/396773/24._Project_brief_South_Coast_Track_Walk_Final.pdf",
+    "description": "The development would involve the construction of five environmentally sensitive huts located at strategic sites along the South Coast Track approximately one day walk apart."
    }
   },
   {
@@ -177,8 +186,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     148.07,
-     -42.65
+     148.06602,
+     -42.5817
     ]
    },
    "properties": {
@@ -188,7 +197,8 @@
     "status": "Initial concept accepted",
     "location": "Maria Island NP",
     "proponent": "Wild Bush Luxury Pty Ltd",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0010/396775/Project_brief_Maria_Island_Experience.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0010/396775/Project_brief_Maria_Island_Experience.pdf",
+    "description": "Two day overnight, all-inclusive experience around the Darlington precinct."
    }
   },
   {
@@ -196,8 +206,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.28,
-     -40.75
+     145.29188,
+     -40.74802
     ]
    },
    "properties": {
@@ -207,7 +217,8 @@
     "status": "Lease/licence signed and started commercial operations",
     "location": "Highfield Historic Site, Stanley",
     "proponent": "Australian Horse Adventures",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0011/396740/1_Project_brief_Stanley_horse_riding_adventure.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0011/396740/1_Project_brief_Stanley_horse_riding_adventure.pdf",
+    "description": "Horse riding tours of Stanley"
    }
   },
   {
@@ -215,8 +226,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     146.6,
-     -41.15
+     146.6162,
+     -41.15671
     ]
    },
    "properties": {
@@ -226,7 +237,8 @@
     "status": "Lease/licence signed and started commercial operations",
     "location": "Narawntapu NP",
     "proponent": "Cradle Country Adventures",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0006/396744/5._FINAL_PROPOSAL_BRIEF_-_Narawntapu_Adventures_Precinct_Raymond_and_La....pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0006/396744/5._FINAL_PROPOSAL_BRIEF_-_Narawntapu_Adventures_Precinct_Raymond_and_La....pdf",
+    "description": "Development of an activity base at Narawntapu National Park by extending the existing horse trails, other nature-based activities and the development of high standard accommodation."
    }
   },
   {
@@ -234,8 +246,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     146.6,
-     -42.77
+     146.65363,
+     -42.78069
     ]
    },
    "properties": {
@@ -245,7 +257,8 @@
     "status": "Lease/licence signed and started commercial operations",
     "location": "Eagles Eyrie / Abbotts Peak",
     "proponent": "Dirt Art",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0009/396747/8._Project_brief-_Maydena_Adventure_Experience_Simon_French.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0009/396747/8._Project_brief-_Maydena_Adventure_Experience_Simon_French.pdf",
+    "description": "Development of a world class mountain bike trail centre with a range of ancillary activities."
    }
   },
   {
@@ -253,8 +266,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     147.8,
-     -41.15
+     147.79259,
+     -41.14778
     ]
    },
    "properties": {
@@ -264,7 +277,8 @@
     "status": "Lease/licence signed and started commercial operations",
     "location": "Derby / Blue Tier",
     "proponent": "Echelon Marketing",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0003/396750/10._FINAL_PROPOSAL_BRIEF_-_Blue_Derby_Pods_Ride_Tara_Anstie_and_Stephen_H....pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0003/396750/10._FINAL_PROPOSAL_BRIEF_-_Blue_Derby_Pods_Ride_Tara_Anstie_and_Stephen_H....pdf",
+    "description": "BDPR will provide a unique and premium three-day mountain biking experience in north-east Tasmania. BDPR will operate from high-crafted, eco-friendly, suspended accommodation units and a central lodge building."
    }
   },
   {
@@ -272,8 +286,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.98,
-     -43.33
+     145.92973,
+     -43.3257
     ]
    },
    "properties": {
@@ -283,7 +297,8 @@
     "status": "Lease/licence signed and started commercial operations",
     "location": "Port Davey",
     "proponent": "FAM Pty Ltd",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0004/396751/Tasmanian-Boat-Charters-Updated-Description-Nov-2025.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0004/396751/Tasmanian-Boat-Charters-Updated-Description-Nov-2025.pdf",
+    "description": "A tailored two or three day guided boat charter experience for small groups or families in the waterways of Tasmania’s south west."
    }
   },
   {
@@ -291,8 +306,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     148.25,
-     -42.05
+     148.24004,
+     -42.06225
     ]
    },
    "properties": {
@@ -302,7 +317,8 @@
     "status": "Lease/licence signed and started commercial operations",
     "location": "Freycinet NP",
     "proponent": "Mt Paul Pty Ltd T/A Freycinet Eco Retreat",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0006/396753/Freycinet-Eco-Resort-Updated-Decription-Nov-2025.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0006/396753/Freycinet-Eco-Resort-Updated-Decription-Nov-2025.pdf",
+    "description": "A guided walk in the Freycinet National Park departing from the Freycinet Eco Retreat at Mt Paul."
    }
   },
   {
@@ -310,8 +326,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     148.285,
-     -42.115
+     148.30466,
+     -42.13407
     ]
    },
    "properties": {
@@ -321,7 +337,8 @@
     "status": "Lease/licence signed and started commercial operations",
     "location": "Freycinet NP, Coles Bay",
     "proponent": "RACT Destinations Pty Ltd",
-    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0008/396755/14._project_brief_-_Freycinet_Lodge_extension_Adrian_Sampson_RACT_6_June_16.pdf"
+    "brief": "https://www.cg.tas.gov.au/__data/assets/pdf_file/0008/396755/14._project_brief_-_Freycinet_Lodge_extension_Adrian_Sampson_RACT_6_June_16.pdf",
+    "description": "Powered motor home sites with private ensuite facilities and accommodation cabins associated with the existing Freycinet Lodge."
    }
   }
  ]
